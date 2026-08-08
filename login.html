@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Guardian - Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="auth-box">
+
+
+    <h1>🛡️ SafeHer </h1>
+
+    <h2>Login</h2>
+
+
+
+    <input 
+    id="phone"
+    type="text"
+    placeholder="Phone Number">
+
+
+
+    <input 
+    id="password"
+    type="password"
+    placeholder="Password">
+
+
+
+    <button onclick="loginUser()">
+        Login
+    </button>
+
+
+
+    <p id="message"></p>
+
+
+
+    <a href="register.html">
+        Create new account
+    </a>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function loginUser(){
+
+
+    fetch("http://127.0.0.1:5000/login",
+    {
+
+        method:"POST",
+
+        headers:{
+
+            "Content-Type":"application/json"
+
+        },
+
+
+        body:JSON.stringify({
+
+            phone:
+            document.getElementById("phone").value,
+
+
+            password:
+            document.getElementById("password").value
+
+        })
+
+    })
+
+
+    .then(response => response.json())
+
+
+    .then(data => {
+
+
+
+        if(data.status === "success"){
+
+
+            // Save user details
+
+            localStorage.setItem(
+                "user_id",
+                data.user_id
+            );
+
+
+            localStorage.setItem(
+                "user_name",
+                data.name
+            );
+
+
+
+            alert(
+                "Welcome " + data.name
+            );
+
+
+
+            window.location.href =
+            "index.html";
+
+
+        }
+
+
+        else{
+
+
+            document.getElementById("message").innerHTML =
+            data.message;
+
+
+        }
+
+
+    })
+
+
+    .catch(error => {
+
+
+        console.log(error);
+
+
+        document.getElementById("message").innerHTML =
+        "Backend Connection Failed";
+
+
+    });
+
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

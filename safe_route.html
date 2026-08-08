@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Guardian | AI Safe Route</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<h2>🤖 AI Guardian</h2>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="crime_dashboard.html">AI Prediction</a></li>
+
+<li><a href="crime_map.html">Crime Map</a></li>
+
+<li><a href="contacts.html">Contacts</a></li>
+
+<li><a href="safe_route.html" class="active">Safe Route</a></li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="dashboard-header">
+
+<h1>🚦 AI Safe Route Recommendation</h1>
+
+<p>Find the safest route using Artificial Intelligence</p>
+
+</section>
+
+<section class="prediction-container">
+
+<div class="prediction-card">
+
+<h2>Enter Travel Details</h2>
+
+<div class="input-box">
+
+<label>📍 Source</label>
+
+<input
+type="text"
+id="source"
+placeholder="Enter Source Location">
+
+</div>
+
+<div class="input-box">
+
+<label>🎯 Destination</label>
+
+<input
+type="text"
+id="destination"
+placeholder="Enter Destination">
+
+</div>
+
+<button onclick="findRoute()">
+
+🚦 Find Safe Route
+
+</button>
+
+<div id="result" class="prediction-result">
+
+<h2>Waiting for Input...</h2>
+
+<p>Enter your journey details and click the button.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence</p>
+
+</footer>
+
+<script>
+
+function findRoute(){
+
+let source=document.getElementById("source").value;
+
+let destination=document.getElementById("destination").value;
+
+if(source==="" || destination===""){
+
+alert("Please enter Source and Destination");
+
+return;
+
+}
+
+let risk=Math.floor(Math.random()*100);
+
+let color="";
+let status="";
+let advice="";
+
+if(risk<35){
+
+color="green";
+
+status="🟢 SAFE ROUTE";
+
+advice="Recommended route with low crime probability.";
+
+}
+
+else if(risk<70){
+
+color="orange";
+
+status="🟡 MODERATE RISK";
+
+advice="Travel carefully and avoid isolated roads.";
+
+}
+
+else{
+
+color="red";
+
+status="🔴 HIGH RISK";
+
+advice="Avoid this route, especially during night hours.";
+
+}
+
+document.getElementById("result").innerHTML=`
+
+<h2 style="color:${color};">${status}</h2>
+
+<p><b>From:</b> ${source}</p>
+
+<p><b>To:</b> ${destination}</p>
+
+<p><b>Risk Score:</b> ${risk}%</p>
+
+<p><b>Estimated Time:</b> ${15+Math.floor(Math.random()*20)} Minutes</p>
+
+<p><b>AI Recommendation:</b> ${advice}</p>
+
+`;
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Guardian - Register</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="auth-box">
+
+
+<h1>🛡️ SafeHer</h1>
+
+<h2>Create Account</h2>
+
+
+<input id="name" 
+type="text" 
+placeholder="Enter Name">
+
+
+<input id="phone" 
+type="text" 
+placeholder="Enter Phone Number">
+
+
+<input id="password" 
+type="password" 
+placeholder="Create Password">
+
+
+
+<button onclick="registerUser()">
+Register
+</button>
+
+
+<p id="message"></p>
+
+
+<a href="login.html">
+Already have account? Login
+</a>
+
+
+</div>
+
+
+
+<script>
+
+
+function registerUser(){
+
+
+fetch("http://127.0.0.1:5000/register",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+
+body:JSON.stringify({
+
+name:
+document.getElementById("name").value,
+
+phone:
+document.getElementById("phone").value,
+
+password:
+document.getElementById("password").value
+
+})
+
+})
+
+
+.then(res=>res.json())
+
+
+.then(data=>{
+
+
+document.getElementById("message").innerHTML =
+data.message;
+
+
+});
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
