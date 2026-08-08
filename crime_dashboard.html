@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI Guardian - Crime Prediction</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav class="navbar">
+
+<h2>🛡️ SafeHer </h2>
+
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+
+<li>
+<a href="contacts.html">Contacts</a>
+</li>
+
+
+<li>
+<a href="crime_map.html">Crime Map</a>
+</li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+
+</nav>
+
+</header>
+
+
+
+
+
+<!-- Heading -->
+
+<section class="prediction-header">
+
+
+<h1>
+🤖 AI Crime Prediction
+</h1>
+
+
+<p>
+🛡️ SafeHer 
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- Prediction Form -->
+
+<section class="prediction-container">
+
+
+<div class="prediction-card">
+
+
+<h2>
+Enter Area Details
+</h2>
+
+
+
+
+<div class="input-box">
+
+<label>
+Crime Count
+</label>
+
+<input 
+type="number"
+id="crime"
+placeholder="Enter crime count">
+
+</div>
+
+
+
+
+
+<div class="input-box">
+
+<label>
+Population
+</label>
+
+<input 
+type="number"
+id="population"
+placeholder="Enter population">
+
+</div>
+
+
+
+
+
+<div class="input-box">
+
+<label>
+Night Activity
+</label>
+
+<input 
+type="number"
+id="night"
+placeholder="Enter night activity">
+
+</div>
+
+
+
+
+
+
+
+<button onclick="predictCrime()">
+
+🔍 Analyze Risk
+
+</button>
+
+
+
+
+
+
+
+<div id="result" class="prediction-result">
+
+
+<h3>
+Waiting for AI Prediction...
+</h3>
+
+
+<p>
+Enter details and click Analyze Risk
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence
+</p>
+
+
+<p>
+Empowering Women's Safety with Artificial Intelligence
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+function predictCrime(){
+
+
+let crime =
+document.getElementById("crime").value;
+
+
+let population =
+document.getElementById("population").value;
+
+
+let night =
+document.getElementById("night").value;
+
+
+
+
+
+fetch(
+"http://127.0.0.1:5000/ml_prediction",
+{
+
+
+method:"POST",
+
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+
+
+body:JSON.stringify({
+
+crime_count:Number(crime),
+
+population:Number(population),
+
+night_activity:Number(night)
+
+})
+
+
+})
+
+
+
+.then(response=>response.json())
+
+
+.then(data=>{
+
+
+
+let riskValue = 0;
+
+
+
+if(data.prediction.includes("SAFE"))
+{
+
+riskValue = 30;
+
+}
+
+else if(data.prediction.includes("MODERATE"))
+{
+
+riskValue = 60;
+
+}
+
+else
+{
+
+riskValue = 90;
+
+}
+
+
+
+
+
+
+document.getElementById("result").innerHTML =
+
+`
+
+<h2>
+AI Prediction Result
+</h2>
+
+
+<h1>
+${data.prediction}
+</h1>
+
+
+
+<div class="meter">
+
+<div class="meter-fill" style="width:${riskValue}%">
+
+</div>
+
+</div>
+
+
+
+<h3>
+Risk Score: ${riskValue}%
+</h3>
+
+`;
+
+
+
+});
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>

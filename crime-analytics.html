@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crime Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<h2>🛡️ SafeHer </h2>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="crime_dashboard.html">AI Prediction</a></li>
+<li><a href="crime_analytics.html" class="active">Analytics</a></li>
+<li><a href="crime_map.html">Crime Map</a></li>
+<li><a href="safe_route.html">Safe Route</a></li>
+<li><a href="contacts.html">Contacts</a></li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="dashboard-header">
+
+<h1>📊 Crime Analytics Dashboard</h1>
+
+<p>AI-based Crime Statistics & Emergency Analysis</p>
+
+</section>
+
+<section class="dashboard-cards">
+
+<div class="dashboard-card">
+<h2>👤 Users</h2>
+<h1>25</h1>
+<p>Registered Users</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🚨 SOS Alerts</h2>
+<h1>12</h1>
+<p>Emergency Alerts</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🟢 Safe Zones</h2>
+<h1>18</h1>
+<p>Low Risk Areas</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🔴 High Risk</h2>
+<h1>7</h1>
+<p>Crime Hotspots</p>
+</div>
+
+</section>
+
+<section class="analytics-container">
+
+<div class="chart-card">
+
+<h2>📈 Weekly Crime Trend</h2>
+
+<canvas id="barChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+<h2>🥧 Crime Risk Distribution</h2>
+
+<canvas id="pieChart"></canvas>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence</p>
+
+</footer>
+
+<script>
+
+new Chart(document.getElementById("barChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+
+datasets:[{
+
+label:"SOS Alerts",
+
+data:[4,6,3,7,5,9,8]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("pieChart"),{
+
+type:"pie",
+
+data:{
+
+labels:["Safe","Moderate","High Risk"],
+
+datasets:[{
+
+data:[60,25,15]
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

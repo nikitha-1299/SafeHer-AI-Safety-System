@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI Guardian - Emergency Contacts</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav class="navbar">
+
+<h2>🛡️ SafeHer</h2>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+<li>
+<a href="crime_dashboard.html">AI Prediction</a>
+</li>
+
+<li>
+<a href="crime_map.html">Crime Map</a>
+</li>
+
+<li>
+<a href="contacts.html">Contacts</a>
+</li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+
+
+
+
+<section class="prediction-header">
+
+
+<h1>
+📞 Emergency Contacts
+</h1>
+
+
+<p>
+Add trusted people for emergency alerts
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="prediction-container">
+
+
+<div class="prediction-card">
+
+
+<h2>
+Add Contact
+</h2>
+
+
+
+<div class="input-box">
+
+<label>
+Contact Name
+</label>
+
+<input 
+id="name"
+type="text"
+placeholder="Enter name">
+
+</div>
+
+
+
+
+
+<div class="input-box">
+
+<label>
+Phone Number
+</label>
+
+<input 
+id="phone"
+type="text"
+placeholder="Enter phone number">
+
+</div>
+
+
+
+
+
+
+<button onclick="addContact()">
+
+➕ Add Contact
+
+</button>
+
+
+
+
+
+<div id="message" class="prediction-result">
+
+<p>
+No contacts added yet
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<footer>
+
+<p>
+🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence
+</p>
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+function addContact(){
+
+
+let name =
+document.getElementById("name").value;
+
+
+let phone =
+document.getElementById("phone").value;
+
+
+
+
+
+fetch(
+
+"http://127.0.0.1:5000/add_contact",
+
+{
+
+
+method:"POST",
+
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+
+body:JSON.stringify({
+
+user_id:2,
+
+name:name,
+
+phone:phone
+
+})
+
+
+}
+
+)
+
+
+
+.then(response=>response.json())
+
+
+.then(data=>{
+
+
+document.getElementById("message").innerHTML =
+
+`
+
+<h3>
+✅ Contact Added Successfully
+</h3>
+
+<p>
+${name} - ${phone}
+</p>
+
+`;
+
+
+
+});
+
+
+
+}
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>

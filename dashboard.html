@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Guardian Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<h2>🛡️ SafeHer</h2>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="dashboard.html" class="active">Dashboard</a></li>
+
+<li><a href="crime_dashboard.html">AI Prediction</a></li>
+
+<li><a href="crime_map.html">Crime Map</a></li>
+
+<li><a href="contacts.html">Contacts</a></li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="dashboard-header">
+
+<h1>📊 AI Guardian Dashboard</h1>
+
+<p>Real-Time Monitoring & Emergency Management System</p>
+
+</section>
+
+<section class="dashboard-cards">
+
+<div class="dashboard-card">
+<h2>👤 Users</h2>
+<h1 id="totalUsers">0</h1>
+<p>Registered Users</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🚨 SOS Alerts</h2>
+<h1 id="totalAlerts">0</h1>
+<p>Emergency Requests</p>
+</div>
+
+<div class="dashboard-card">
+<h2>📞 Contacts</h2>
+<h1 id="totalContacts">0</h1>
+<p>Emergency Contacts</p>
+</div>
+
+<div class="dashboard-card">
+<h2>🤖 AI Risk</h2>
+<h1 id="latestRisk">--</h1>
+<p>Latest Prediction</p>
+</div>
+
+</section>
+
+<section class="dashboard-content">
+
+<div class="left-panel">
+
+<h2>🚨 Recent Emergency Alerts</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>User ID</th>
+<th>Latitude</th>
+<th>Longitude</th>
+<th>Time</th>
+
+</tr>
+
+</thead>
+
+<tbody id="alertTable">
+
+<tr>
+
+<td colspan="4">
+
+No Emergency Alerts Available
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="right-panel">
+
+<h2>🤖 AI Prediction</h2>
+
+<div class="prediction-box">
+
+<h1 id="predictionText">
+
+Waiting...
+
+</h1>
+
+</div>
+
+<h2 style="margin-top:30px;">⚡ Quick Actions</h2>
+
+<div class="quick-buttons">
+
+<a href="crime_dashboard.html">
+<button>AI Prediction</button>
+</a>
+
+<a href="crime_map.html">
+<button>Crime Map</button>
+</a>
+
+<a href="contacts.html">
+<button>Contacts</button>
+</a>
+
+<a href="index.html">
+<button>SOS Home</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+
+🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence
+</p>
+
+</footer>
+<script>
+
+fetch("http://127.0.0.1:5000/dashboard_data")
+.then(response => response.json())
+.then(data => {
+
+document.getElementById("totalUsers").innerHTML = data.users;
+
+document.getElementById("totalAlerts").innerHTML = data.alerts;
+
+document.getElementById("totalContacts").innerHTML = data.contacts;
+
+document.getElementById("latestRisk").innerHTML = data.prediction;
+
+document.getElementById("predictionText").innerHTML = data.prediction;
+
+})
+.catch(error => {
+
+console.log(error);
+
+});
+
+</script>
+
+
+</body>
+</html>

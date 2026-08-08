@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Guardian Admin Dashboard</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <body>
+        <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="crime_dashboard.html">AI Prediction</a></li>
+    <li><a href="crime_analytics.html">Analytics</a></li>
+    <li><a href="crime_map.html">Crime Map</a></li>
+    <li><a href="safe_route.html">Safe Route</a></li>
+    <li><a href="contacts.html">Contacts</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="admin_dashboard.html" class="active">Admin</a></li>
+    <li><a href="login.html">🚪 Logout</a></li>
+</ul>
+    </body>
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h2>👤 Total Users</h2>
+        <h1 id="adminUsers">0</h1>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>🚨 SOS Alerts</h2>
+        <h1 id="adminAlerts">0</h1>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>📞 Contacts</h2>
+        <h1 id="adminContacts">0</h1>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>🤖 Latest AI Risk</h2>
+        <h1 id="adminPrediction">--</h1>
+    </div>
+
+</div>
+
+<script>
+
+function loadDashboard() {
+
+    fetch("http://127.0.0.1:5000/dashboard_data")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            document.getElementById("adminUsers").innerHTML = data.users;
+
+            document.getElementById("adminAlerts").innerHTML = data.alerts;
+
+            document.getElementById("adminContacts").innerHTML = data.contacts;
+
+            document.getElementById("adminPrediction").innerHTML = data.prediction;
+
+        })
+
+        .catch(error => {
+
+            console.log(error);
+
+        });
+
+}
+
+loadDashboard();
+
+setInterval(loadDashboard, 5000);
+
+</script>
+
+</body>
+</html>

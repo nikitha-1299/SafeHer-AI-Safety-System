@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI Guardian - Crime Map</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav class="navbar">
+
+<h2>🛡️ SafeHer </h2>
+
+<ul>
+
+<li>
+<a href="index.html">Home</a>
+</li>
+
+
+<li>
+<a href="crime_dashboard.html">AI Prediction</a>
+</li>
+
+
+<li>
+<a href="crime_map.html">Crime Map</a>
+</li>
+<li><a href="login.html">🚪 Logout</a></li>
+
+</ul>
+
+
+</nav>
+
+</header>
+
+
+
+
+
+
+
+<section class="map-title">
+
+
+<h1>
+🗺️ AI Crime Risk Map
+</h1>
+
+
+<p>
+Real-time safety visualization using Artificial Intelligence
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<div id="crimeMap"></div>
+
+
+
+
+
+
+
+<footer>
+
+<p>
+🛡️ SafeHer © 2026
+Empowering Women's Safety with Artificial Intelligence
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+
+let map = L.map("crimeMap").setView(
+
+[17.6443,78.4922],
+
+13
+
+);
+
+
+
+
+
+L.tileLayer(
+
+"https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+
+)
+
+.addTo(map);
+
+
+
+
+
+
+// Load latest AI prediction
+
+
+fetch(
+
+"http://127.0.0.1:5000/latest_prediction"
+
+)
+
+
+.then(response => response.json())
+
+
+.then(data => {
+
+
+
+let risk = data.prediction;
+
+
+
+let color = "red";
+
+
+
+if(risk.includes("SAFE"))
+
+{
+
+color = "green";
+
+}
+
+
+else if(risk.includes("MODERATE"))
+
+{
+
+color = "orange";
+
+}
+
+
+
+
+L.circle(
+
+[17.6443,78.4922],
+
+{
+
+radius:900,
+
+color:color,
+
+fillOpacity:0.4
+
+}
+
+)
+
+.addTo(map)
+
+.bindPopup(
+
+"🤖 AI Prediction<br><b>"+risk+"</b>"
+
+)
+
+.openPopup();
+
+
+
+})
+
+
+
+.catch(error=>{
+
+
+console.log(error);
+
+
+L.circle(
+
+[17.6443,78.4922],
+
+{
+
+radius:900,
+
+color:"gray",
+
+fillOpacity:0.3
+
+}
+
+)
+
+.addTo(map)
+
+.bindPopup(
+
+"No AI Prediction Available"
+
+);
+
+
+});
+
+
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>
